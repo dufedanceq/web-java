@@ -1,0 +1,106 @@
+openapi: 3.0.3
+info:
+  title: Cosmo Cats Intergalactic Marketplace
+  description: API for managing space products like anti-gravity yarn.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /api/products:
+    get:
+      summary: Get all products
+      operationId: getAllProducts
+      responses:
+        "200":
+          description: A list of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductDTO"
+    post:
+      summary: Create a new product
+      operationId: createProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductDTO"
+      responses:
+        "201":
+          description: Product created successfully
+        "400":
+          description: Validation error
+
+  /api/products/{id}:
+    get:
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductDTO"
+        "404":
+          description: Product not found
+
+    put:
+      summary: Update product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductDTO"
+      responses:
+        "200":
+          description: Product updated
+
+    delete:
+      summary: Delete product (Idempotent)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Product deleted
+
+components:
+  schemas:
+    ProductDTO:
+      type: object
+      required:
+        - name
+        - price
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          example: "Galaxy Wool Ball"
+        price:
+          type: number
+          format: double
+          example: 15.99
+        description:
+          type: string
