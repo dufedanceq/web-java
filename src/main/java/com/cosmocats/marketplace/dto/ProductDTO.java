@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 @Data
 public class ProductDTO {
     
-    private String id; 
+    private Long id;
 
     @NotNull(message = "Product name cannot be null")
     @Size(min = 3, max = 100, message = "Name must be between 3 and 100 characters")
