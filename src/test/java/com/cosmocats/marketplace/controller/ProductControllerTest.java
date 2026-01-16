@@ -56,7 +56,7 @@ class ProductControllerTest {
     void shouldGetById() throws Exception {
         ProductDTO product = new ProductDTO();
         product.setName("Star");
-        when(productService.getProductById("123")).thenReturn(product);
+        when(productService.getProductById(123L)).thenReturn(product);
         mockMvc.perform(get("/api/products/123")).andExpect(status().isOk());
     }
 
@@ -66,7 +66,7 @@ class ProductControllerTest {
         product.setName("Galaxy Wool");
         product.setPrice(BigDecimal.TEN);
         
-        when(productService.updateProduct(eq("123"), any())).thenReturn(product);
+        when(productService.updateProduct(eq(123L), any())).thenReturn(product);
         
         mockMvc.perform(put("/api/products/123")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -76,7 +76,7 @@ class ProductControllerTest {
 
     @Test
     void shouldDelete() throws Exception {
-        doNothing().when(productService).deleteProduct("123");
+        doNothing().when(productService).deleteProduct(123L);
         mockMvc.perform(delete("/api/products/123")).andExpect(status().isNoContent());
     }
     
