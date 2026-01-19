@@ -5,6 +5,7 @@ import com.cosmocats.marketplace.dto.ProductDTO;
 import com.cosmocats.marketplace.mapper.ProductMapper;
 import com.cosmocats.marketplace.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,6 +50,7 @@ public class ProductService {
     }
 
     @Transactional
+    @PreAuthorize("hasRole('COSMO_USER')")
     public void deleteProduct(Long id) {
         if (productRepository.existsById(id)) {
             productRepository.deleteById(id);
